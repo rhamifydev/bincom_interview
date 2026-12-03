@@ -1,4 +1,4 @@
-FROM php:8.3-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 # Install system dependencies and PHP extensions (including pgsql for Aiven)
 RUN apk add --no-cache nginx supervisor postgresql-dev icu-dev oniguruma-dev libzip-dev zip unzip git \
