@@ -2,7 +2,7 @@ FROM php:8.4-fpm-alpine
 
 # Install system dependencies and PHP extensions (including pgsql for Aiven)
 RUN apk add --no-cache nginx supervisor postgresql-dev icu-dev oniguruma-dev libzip-dev zip unzip git \
-    && docker-php-ext-install pdo pdo_pgsql pgsql mbstring bcmath intl zip opcache
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql pgsql mbstring bcmath intl zip opcache
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -26,4 +26,4 @@ ENV PORT=8080
 EXPOSE 8080
 
 # On boot: cache config/routes/views, migrate, then serve
-CMD sh -c "php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate --force && supervisord -c /etc/supervisord.conf"
+CMD sh -c "php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate:fresh --seed --force && supervisord -c /etc/supervisord.conf"
