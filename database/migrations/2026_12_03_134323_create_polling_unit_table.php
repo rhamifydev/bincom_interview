@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('polling_unit', function (Blueprint $table) {
             $table->id('uniqueid');
-            $table->integer('polling_unit_id');
-            $table->integer('ward_id');
-            $table->integer('lga_id');
+            $table->integer('polling_unit_id')->nullable();
+            $table->integer('ward_id')->nullable();
+            $table->integer('lga_id')->nullable();
             $table->integer('uniquewardid')->nullable();
             $table->string('polling_unit_number', 50)->nullable();
             $table->string('polling_unit_name', 50)->nullable();
