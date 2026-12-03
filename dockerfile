@@ -13,7 +13,7 @@ WORKDIR /var/www/html
 COPY . .
 
 # Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs -vvv
 
 # Configure Nginx (you need a simple nginx config file)
 COPY docker/nginx.conf /etc/nginx/nginx.conf
