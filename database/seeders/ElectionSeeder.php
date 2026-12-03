@@ -14,15 +14,15 @@ class ElectionSeeder extends Seeder
     public function run(): void
     {
         // Disable foreign key checks to allow truncating
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        // DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
         // Clear existing data to prevent duplicate entries if run multiple times
-        AnnouncedPuResult::truncate();
-        PollingUnit::truncate();
-        Party::truncate();
-        Lga::truncate();
+        // AnnouncedPuResult::truncate();
+        // PollingUnit::truncate();
+        // Party::truncate();
+        // Lga::truncate();
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        // DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         // 1. Seed LGAs
         $lgas = [
